@@ -15,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -60,7 +62,7 @@ import java.util.stream.Stream;
 /// Represents a chandelier block.
 ///
 /// @author LambdAurora
-/// @version 2.2.0
+/// @version 2.3.0
 /// @since 2.0.0
 public abstract class AbstractChandelierBlock extends Block
 		implements EntityBlock, SimpleWaterloggedBlock {
@@ -249,7 +251,7 @@ public abstract class AbstractChandelierBlock extends Block
 			} else if (stack.is(ItemTags.CANDLES) && chandelier.getCandlesCount() < this.holders) {
 				level.playSound(
 						player, pos,
-						SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS,
+						SoundEvents.CANDLE.placeSound().get(), SoundSource.BLOCKS,
 						1.f, level.getRandom().nextFloat() * .4f + .8f
 				);
 
@@ -324,7 +326,7 @@ public abstract class AbstractChandelierBlock extends Block
 
 	@Override
 	protected FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	/* Block entity */
@@ -356,7 +358,7 @@ public abstract class AbstractChandelierBlock extends Block
 		}
 	}
 
-	public static BlockBehaviour.Properties properties(int holders, SoundType soundType, MapColor mapColor) {
+	public static BlockBehaviour.Properties properties(int holders, ResourceKey<BlockSoundSet> soundType, MapColor mapColor) {
 		return BlockBehaviour.Properties.of()
 				.strength(.5f, .8f)
 				.mapColor(mapColor)

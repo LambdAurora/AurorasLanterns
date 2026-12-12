@@ -32,7 +32,7 @@ public class ZombieVillagerEntityMixin extends Zombie {
 	private void auroraslanterns$onGetConversionProgress(CallbackInfoReturnable<Integer> cir) {
 		if (this.random.nextFloat() < .35f) {
 			int lanterns = (int) ((ServerLevel) this.level()).getPoiManager().getInSquare(
-					poiType -> poiType.value() == AurorasLanternsRegistry.AMETHYST_LANTERN_POI,
+					poiType -> poiType.equals(AurorasLanternsRegistry.AMETHYST_LANTERN_POI),
 					this.blockPosition(),
 					AmethystLanternBlock.EFFECT_RADIUS,
 					PoiManager.Occupancy.ANY

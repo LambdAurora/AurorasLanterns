@@ -17,7 +17,7 @@ import dev.lambdaurora.auroraslanterns.block.chandelier.AbstractChandelierBlock.
 import dev.lambdaurora.auroraslanterns.block.chandelier.CeilingChandelierBlock;
 import dev.lambdaurora.auroraslanterns.block.chandelier.StandingChandelierBlock;
 import dev.lambdaurora.auroraslanterns.block.chandelier.WallChandelierBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.Range;
 
@@ -34,7 +34,7 @@ import java.util.stream.Stream;
  * @param wall the wall chandelier blocks
  * @param standing the standing chandelier blocks
  * @author LambdAurora
- * @version 2.0.0
+ * @version 2.3.0
  * @since 2.0.0
  */
 public record ChandelierBlocks(
@@ -116,22 +116,22 @@ public record ChandelierBlocks(
 			var single = AurorasLanternsRegistry.registerBlock(
 					AurorasLanterns.id("chandelier/%s/%s/single".formatted(type, attachment)),
 					properties -> factory.create(1, properties),
-					AbstractChandelierBlock.properties(1, SoundType.IRON, MapColor.METAL)
+					AbstractChandelierBlock.properties(1, BlockSoundSets.IRON, MapColor.METAL)
 			);
 			var duo = AurorasLanternsRegistry.registerBlock(
 					AurorasLanterns.id("chandelier/%s/%s/duo".formatted(type, attachment)),
 					properties -> factory.create(2, properties),
-					AbstractChandelierBlock.properties(2, SoundType.IRON, MapColor.METAL)
+					AbstractChandelierBlock.properties(2, BlockSoundSets.IRON, MapColor.METAL)
 			);
 			var trio = AurorasLanternsRegistry.registerBlock(
 					AurorasLanterns.id("chandelier/%s/%s/trio".formatted(type, attachment)),
 					properties -> factory.create(3, properties),
-					AbstractChandelierBlock.properties(3, SoundType.IRON, MapColor.METAL)
+					AbstractChandelierBlock.properties(3, BlockSoundSets.IRON, MapColor.METAL)
 			);
 			var quad = AurorasLanternsRegistry.registerBlock(
 					AurorasLanterns.id("chandelier/%s/%s/quad".formatted(type, attachment)),
 					properties -> factory.create(4, properties),
-					AbstractChandelierBlock.properties(4, SoundType.IRON, MapColor.METAL)
+					AbstractChandelierBlock.properties(4, BlockSoundSets.IRON, MapColor.METAL)
 			);
 
 			return new AttachmentEntry<>(single, duo, trio, quad);

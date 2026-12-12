@@ -3,6 +3,7 @@
 	"package": "dev.lambdaurora.auroraslanterns.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"BlockEntityRenderersMixin",
 		"ClientPacketListenerMixin"
 	],
 	"injectors": {

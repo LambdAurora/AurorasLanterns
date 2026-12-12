@@ -196,5 +196,10 @@
 
 - Fixed Copper Chandeliers not oxidizing ([#11](https://github.com/LambdAurora/AurorasLanterns/issues/11)).
 
+## 2.3.0
+
+- Ported to Minecraft 26.4.
+- Updated [Yumi Minecraft Libraries: Foundation].
+
 [Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library "Yumi Minecraft Foundation Library page"
 [Forgified Fabric API]: https://modrinth.com/mod/forgified-fabric-api

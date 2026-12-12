@@ -38,7 +38,7 @@ public class NaturalSpawnerMixin {
 	) {
 		if (cir.getReturnValueZ()) {
 			if (!category.isFriendly() && world.getPoiManager().getInSquare(
-					poiType -> poiType.value() == AurorasLanternsRegistry.AMETHYST_LANTERN_POI,
+					poiType -> poiType.equals(AurorasLanternsRegistry.AMETHYST_LANTERN_POI),
 					pos,
 					AmethystLanternBlock.EFFECT_RADIUS,
 					PoiManager.Occupancy.ANY

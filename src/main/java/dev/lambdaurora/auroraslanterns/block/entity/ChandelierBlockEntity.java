@@ -13,7 +13,7 @@ import dev.lambdaurora.auroraslanterns.AurorasLanternsRegistry;
 import dev.lambdaurora.auroraslanterns.block.chandelier.AbstractChandelierBlock.Candle;
 import net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -45,7 +45,7 @@ import java.util.function.Predicate;
  * Represents a chandelier block entity.
  *
  * @author LambdAurora
- * @version 2.0.0
+ * @version 2.3.0
  * @since 2.0.0
  */
 public class ChandelierBlockEntity extends BlockEntity implements RenderDataBlockEntity {
@@ -114,7 +114,7 @@ public class ChandelierBlockEntity extends BlockEntity implements RenderDataBloc
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
 			TagValueOutput tagValueOutput = TagValueOutput.createWithContext(scopedCollector, registries);
 			this.saveAdditional(tagValueOutput);

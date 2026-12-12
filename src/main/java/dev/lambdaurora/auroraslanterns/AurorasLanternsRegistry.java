@@ -22,8 +22,8 @@ import dev.lambdaurora.auroraslanterns.item.ChandelierItem;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +33,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -43,6 +44,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class AurorasLanternsRegistry {
 	private AurorasLanternsRegistry() {
@@ -167,10 +170,13 @@ public final class AurorasLanternsRegistry {
 	//endregion
 
 	//region POI
-	public static final PoiType AMETHYST_LANTERN_POI = PoiHelper.register(
-			AurorasLanterns.id("amethyst_lantern"),
-			0, 2,
-			AMETHYST_LANTERN_BLOCK, AMETHYST_WALL_LANTERN_BLOCK
+	public static final Holder<PoiType> AMETHYST_LANTERN_POI = PoiTypes.register(
+			ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, AurorasLanterns.id("amethyst_lantern")),
+			Stream.concat(
+					AMETHYST_LANTERN_BLOCK.getStateDefinition().getPossibleStates().stream(),
+					AMETHYST_WALL_LANTERN_BLOCK.getStateDefinition().getPossibleStates().stream()
+			).collect(Collectors.toUnmodifiableSet()),
+			0, 2
 	);
 	//endregion
 

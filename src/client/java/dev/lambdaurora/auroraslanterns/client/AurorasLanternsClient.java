@@ -18,7 +18,6 @@ import dev.lambdaurora.auroraslanterns.block.chandelier.AbstractChandelierBlock;
 import dev.lambdaurora.auroraslanterns.client.model.ChandelierModelData;
 import dev.lambdaurora.auroraslanterns.client.model.UnbakedChandelierModel;
 import dev.lambdaurora.auroraslanterns.client.particle.AmethystGlintParticle;
-import dev.lambdaurora.auroraslanterns.client.renderer.WallLanternBlockEntityRenderer;
 import dev.lambdaurora.auroraslanterns.resource.AurorasLanternsRuntimeDatagen;
 import dev.lambdaurora.auroraslanterns.resource.InMemoryPackResources;
 import dev.yumi.mc.core.api.ModContainer;
@@ -27,7 +26,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.server.packs.PackType;
 import org.slf4j.Logger;
 
@@ -42,11 +40,6 @@ public final class AurorasLanternsClient implements ClientModInitializer {
 	public void onInitializeClient(ModContainer mod) {
 		ParticleProviderRegistry.getInstance().register(
 				AurorasLanternsRegistry.AMETHYST_GLINT_PARTICLE_TYPE, AmethystGlintParticle.Provider::new
-		);
-
-		BlockEntityRenderers.register(
-				AurorasLanternsRegistry.WALL_LANTERN_BLOCK_ENTITY_TYPE,
-				WallLanternBlockEntityRenderer::new
 		);
 
 		PreparableModelLoadingPlugin.register(

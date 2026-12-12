@@ -66,7 +66,7 @@ import java.util.Map;
 ///
 /// @param <L> the type of the underlying lantern
 /// @author LambdAurora
-/// @version 2.2.0
+/// @version 2.3.0
 /// @since 1.0.0
 @SuppressWarnings("deprecation")
 public class WallLanternBlock<L extends LanternBlock> extends BaseEntityBlock implements SimpleWaterloggedBlock {
@@ -377,7 +377,7 @@ public class WallLanternBlock<L extends LanternBlock> extends BaseEntityBlock im
 
 	@Override
 	protected FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	/* Entity Stuff */
